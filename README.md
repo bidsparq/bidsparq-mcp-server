@@ -6,13 +6,13 @@ Query [BidSparq](https://bidsparq.com)'s federal RFP, subaward, pricing, and ven
 
 ## What you get
 
-- Find primes who hire subcontractors in your NAICS (102K+ FFATA subaward records, 18-month window)
+- Find primes who hire subcontractors in your NAICS (100,000+ FFATA subaward records)
 - Pricing percentiles (p25 / median / p75) + agency average + year-over-year trend
 - Wired-RFP detection (brand-name lock, intent-to-award, thin PWS, competitor-specific language)
 - Hybrid RFP search (keyword + semantic + full-text PDF) across 35,000+ sources
 - Past contract awards, recompete tracking, agency profiles, seasonal patterns
 - SAM-registered vendor lookup (NAICS, set-asides, certifications, UEI, location)
-- **Buyer-side procurement-officer contact graph** (Beacon-equivalent): find contacts at a given agency, deep-dive on any contact's posting history (85,978 procurement officers from real solicitation activity)
+- **Buyer-side procurement-officer contact graph** (Beacon-equivalent): find contacts at a given agency, deep-dive on any contact's posting history (85,000+ procurement officers from real solicitation activity)
 - **Federal contract vehicle intelligence**: 110,000+ active GWACs, GSA Schedules / FSS, BPAs, IDCs, BOAs: search by NAICS, agency, set-aside, vehicle type; get personalized recommendations; track expiration windows as recompete signals
 
 All 103 tools available from your AI client. No per-call fee on Pro Max, within the published limits (per minute, per hour and per day, shared with the in-app chat): https://bidsparq.com/learn/mcp-setup#limits
