@@ -20,7 +20,7 @@ import {
 } from "@modelcontextprotocol/sdk/types.js";
 
 const SERVER_NAME = "bidsparq";
-const SERVER_VERSION = "0.1.8";
+const SERVER_VERSION = "0.1.10";
 const DEFAULT_BASE_URL = "https://bidsparq.com";
 
 function log(...args: unknown[]) {
@@ -52,8 +52,9 @@ async function fetchToolSchemas(): Promise<RemoteTool[]> {
   if (!res.ok) {
     const body = await res.text().catch(() => "");
     if (res.status === 401) {
+      // Startup has no channel into the chat before initialize; stderr is what the client's log shows. Say why.
       throw new Error(
-        `Invalid BIDSPARQ_API_KEY. Create a new key at ${baseUrl}/settings/api-keys.`,
+        `BIDSPARQ_API_KEY was rejected (revoked, rolled or expired). Create a new key at ${baseUrl}/settings/api-keys and put it in BIDSPARQ_API_KEY.`,
       );
     }
     if (res.status === 403) {
@@ -63,7 +64,7 @@ async function fetchToolSchemas(): Promise<RemoteTool[]> {
     }
     if (res.status === 503) {
       throw new Error(
-        `BidSparq MCP is not yet enabled in your account. Email hello@bidsparq.com for early access.`,
+        `BidSparq is temporarily unavailable (503), usually during a release or a brief outage. Wait a minute and try again; if it persists, email support@bidsparq.com.`,
       );
     }
     throw new Error(`Failed to fetch tools (HTTP ${res.status}): ${body.slice(0, 200)}`);
@@ -86,9 +87,10 @@ async function callRemoteTool(name: string, args: Record<string, unknown>): Prom
   const text = await res.text();
   if (!res.ok) {
     if (res.status === 401) {
+      // On a call the client shows an McpError in chat, so a key that died after startup is explained there.
       throw new McpError(
         ErrorCode.InvalidRequest,
-        `Invalid BIDSPARQ_API_KEY. Create a new one at ${baseUrl}/settings/api-keys.`,
+        `BIDSPARQ_API_KEY was rejected (revoked, rolled or expired). Create a new key at ${baseUrl}/settings/api-keys and put it in BIDSPARQ_API_KEY.`,
       );
     }
     if (res.status === 403) {
